@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Viewer (Frontend-only)</title>
+    <meta
+      name="description"
+      content="Frontend-only URL viewer: open a URL in a new tab or embed it in an iframe if permitted by the target site."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1 class="title">URL Viewer</h1>
+        <p class="subtitle">
+          Frontend-only. Opens links normally, and can embed in an iframe <em>only if the website allows it</em>.
+          This does not bypass network or security policies.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <form id="url-form" class="form" autocomplete="off">
+          <label class="label" for="url-input">Website URL</label>
+          <div class="row">
+            <input
+              id="url-input"
+              name="url"
+              class="input"
+              type="text"
+              inputmode="url"
+              placeholder="https://example.com"
+              aria-describedby="url-help"
+              required
+            />
+            <button id="embed-btn" class="button primary" type="submit">Embed</button>
+            <button id="open-btn" class="button" type="button">Open in new tab</button>
+          </div>
+          <p id="url-help" class="help">
+            Tip: If you enter a domain without a scheme, we’ll assume <code>https://</code>.
+          </p>
+        </form>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="picksHeader">
+          <div class="picksTitle">Quick picks</div>
+          <div class="picksHint">Click to fill the URL. Use <strong>Open in new tab</strong> if embedding is blocked.</div>
+        </div>
+        <div id="quick-picks" class="picks" aria-label="Quick picks"></div>
+      </section>
+
+      <section class="card">
+        <div class="viewerHeader">
+          <div class="viewerTitle">Embedded view</div>
+          <div class="viewerActions">
+            <button id="reload-btn" class="button small" type="button" disabled>Reload</button>
+            <button id="clear-btn" class="button small" type="button" disabled>Clear</button>
+          </div>
+        </div>
+
+        <div class="viewer">
+          <iframe
+            id="viewer-iframe"
+            title="Embedded website viewer"
+            sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+            referrerpolicy="no-referrer"
+          ></iframe>
+          <div id="viewer-placeholder" class="placeholder">
+            Enter a URL above and click <strong>Embed</strong>. Some sites will refuse to be embedded due to security
+            headers (X-Frame-Options / CSP).
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary>Why some websites won’t embed</summary>
+          <div class="detailsBody">
+            <p>
+              Many sites set <code>X-Frame-Options</code> or a CSP <code>frame-ancestors</code> policy to prevent being
+              embedded. A frontend-only app cannot override that.
+            </p>
+            <p>
+              If you need consistent cross-site embedding for legitimate use (testing, screenshots, automation), you
+              typically need a server-side proxy or a remote browser service with proper authorization.
+            </p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footerInner">
+        <span>Built as a static frontend. No tracking. No bypassing.</span>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
