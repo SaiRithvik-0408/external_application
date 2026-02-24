@@ -5,6 +5,7 @@ This is a **static frontend** that lets you:
 - **Enter a URL**
 - **Open it in a new tab**
 - **Try to embed it in an iframe** (only if the target site allows embedding)
+- **Use “YouTube mode”** to search and play videos inside the app (via official APIs)
 
 It is intentionally **not** a bypass tool for network/security policies.
 
@@ -24,6 +25,27 @@ python -m http.server 5173
 ```
 
 Then open `http://localhost:5173`.
+
+## YouTube mode (search + play inside the app)
+
+You **cannot** embed the full YouTube website homepage inside an iframe. Instead, this app provides a **YouTube mode**
+that uses:
+
+- **YouTube Data API v3**: for search/results/related
+- **YouTube embed player** (`youtube-nocookie.com/embed/...`): for playback inside the page
+
+### Setup API key
+
+1. In Google Cloud Console, create a project
+2. Enable **YouTube Data API v3**
+3. Create an **API key**
+4. (Recommended) Restrict the key to your local dev origin, e.g. `http://127.0.0.1:5173`
+5. Paste the key into the app’s **YouTube API key** field and click **Save**
+
+### Notes / limitations
+
+- Some videos still won’t play embedded if the owner disables embedding (“Playback on other websites has been disabled…”).
+- This does not bypass any network/corporate filtering.
 
 ## Important limitations (normal browser security)
 

@@ -23,77 +23,168 @@
     </header>
 
     <main class="container">
-      <section class="card">
-        <form id="url-form" class="form" autocomplete="off">
-          <label class="label" for="url-input">Website URL</label>
-          <div class="row">
-            <input
-              id="url-input"
-              name="url"
-              class="input"
-              type="text"
-              inputmode="url"
-              placeholder="https://example.com"
-              aria-describedby="url-help"
-              required
-            />
-            <button id="embed-btn" class="button primary" type="submit">Embed</button>
-            <button id="open-btn" class="button" type="button">Open in new tab</button>
-          </div>
-          <p id="url-help" class="help">
-            Tip: If you enter a domain without a scheme, we’ll assume <code>https://</code>.
-          </p>
-        </form>
-
-        <div id="message" class="message" role="status" aria-live="polite"></div>
+      <section class="tabs" aria-label="Modes">
+        <button class="tab active" type="button" data-tab="url">URL viewer</button>
+        <button class="tab" type="button" data-tab="yt">YouTube mode</button>
       </section>
 
-      <section class="card">
-        <div class="picksHeader">
-          <div class="picksTitle">Quick picks</div>
-          <div class="picksHint">Click to fill the URL. Use <strong>Open in new tab</strong> if embedding is blocked.</div>
-        </div>
-        <div id="quick-picks" class="picks" aria-label="Quick picks"></div>
-      </section>
-
-      <section class="card">
-        <div class="viewerHeader">
-          <div class="viewerTitle">Embedded view</div>
-          <div class="viewerActions">
-            <button id="reload-btn" class="button small" type="button" disabled>Reload</button>
-            <button id="clear-btn" class="button small" type="button" disabled>Clear</button>
-          </div>
-        </div>
-
-        <div class="viewer">
-          <iframe
-            id="viewer-iframe"
-            title="Embedded website viewer"
-            sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
-            referrerpolicy="no-referrer"
-          ></iframe>
-          <div id="viewer-placeholder" class="placeholder">
-            Enter a URL above and click <strong>Embed</strong>. Some sites will refuse to be embedded due to security
-            headers (X-Frame-Options / CSP).
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <details>
-          <summary>Why some websites won’t embed</summary>
-          <div class="detailsBody">
-            <p>
-              Many sites set <code>X-Frame-Options</code> or a CSP <code>frame-ancestors</code> policy to prevent being
-              embedded. A frontend-only app cannot override that.
+      <div id="tab-url" class="tab-panel">
+        <section class="card">
+          <form id="url-form" class="form" autocomplete="off">
+            <label class="label" for="url-input">Website URL</label>
+            <div class="row">
+              <input
+                id="url-input"
+                name="url"
+                class="input"
+                type="text"
+                inputmode="url"
+                placeholder="https://example.com"
+                aria-describedby="url-help"
+                required
+              />
+              <button id="embed-btn" class="button primary" type="submit">Embed</button>
+              <button id="open-btn" class="button" type="button">Open in new tab</button>
+            </div>
+            <p id="url-help" class="help">
+              Tip: If you enter a domain without a scheme, we’ll assume <code>https://</code>.
             </p>
-            <p>
-              If you need consistent cross-site embedding for legitimate use (testing, screenshots, automation), you
-              typically need a server-side proxy or a remote browser service with proper authorization.
-            </p>
+          </form>
+
+          <div class="messageRow">
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+            <button id="open-current-btn" class="button small" type="button" disabled>Open this URL</button>
           </div>
-        </details>
-      </section>
+        </section>
+
+        <section class="card">
+          <div class="picksHeader">
+            <div class="picksTitle">Quick picks</div>
+            <div class="picksHint">
+              Click to fill the URL. Use <strong>Open in new tab</strong> if embedding is blocked.
+            </div>
+          </div>
+          <div id="quick-picks" class="picks" aria-label="Quick picks"></div>
+        </section>
+
+        <section class="card">
+          <div class="viewerHeader">
+            <div class="viewerTitle">Embedded view</div>
+            <div class="viewerActions">
+              <button id="reload-btn" class="button small" type="button" disabled>Reload</button>
+              <button id="clear-btn" class="button small" type="button" disabled>Clear</button>
+            </div>
+          </div>
+
+          <div class="viewer">
+            <iframe
+              id="viewer-iframe"
+              title="Embedded website viewer"
+              sandbox="allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+              referrerpolicy="no-referrer"
+            ></iframe>
+            <div id="viewer-placeholder" class="placeholder">
+              Enter a URL above and click <strong>Embed</strong>. Some sites will refuse to be embedded due to security
+              headers (X-Frame-Options / CSP).
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <details>
+            <summary>Why some websites won’t embed</summary>
+            <div class="detailsBody">
+              <p>
+                Many sites set <code>X-Frame-Options</code> or a CSP <code>frame-ancestors</code> policy to prevent
+                being embedded. A frontend-only app cannot override that.
+              </p>
+              <p>
+                If you need consistent cross-site embedding for legitimate use (testing, screenshots, automation), you
+                typically need a server-side proxy or a remote browser service with proper authorization.
+              </p>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <div id="tab-yt" class="tab-panel hidden">
+        <section class="card" id="youtube-mode">
+          <div class="viewerHeader">
+            <div class="viewerTitle">YouTube mode (in-app search + playback)</div>
+            <div class="viewerActions">
+              <button id="yt-clear-btn" class="button small" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="ytGrid">
+            <div class="ytLeft">
+              <div class="form" style="gap: 12px">
+                <div>
+                  <label class="label" for="yt-api-key">YouTube API key</label>
+                  <div class="row" style="grid-template-columns: 1fr auto">
+                    <input
+                      id="yt-api-key"
+                      class="input"
+                      type="password"
+                      placeholder="Paste your YouTube Data API v3 key"
+                      aria-describedby="yt-key-help"
+                    />
+                    <button id="yt-save-key" class="button" type="button">Save</button>
+                  </div>
+                  <p id="yt-key-help" class="help">
+                    Needed for search/results. Create one in Google Cloud → enable “YouTube Data API v3”. Key is stored
+                    in your browser (localStorage).
+                  </p>
+                </div>
+
+                <div>
+                  <label class="label" for="yt-query">Search</label>
+                  <div class="row" style="grid-template-columns: 1fr auto auto">
+                    <input id="yt-query" class="input" type="text" placeholder="Search videos or playlists…" />
+                    <select id="yt-type" class="input" style="padding-right: 8px">
+                      <option value="video" selected>Videos</option>
+                      <option value="playlist">Playlists</option>
+                      <option value="mixed">Both</option>
+                    </select>
+                    <button id="yt-search-btn" class="button primary" type="button">Search</button>
+                  </div>
+                </div>
+
+                <div id="yt-status" class="message" role="status" aria-live="polite"></div>
+              </div>
+
+              <div class="ytResultsHeader">
+                <div class="ytResultsTitle">Results</div>
+                <div class="ytResultsHint">Click a video or playlist to play inside the app.</div>
+              </div>
+              <div id="yt-results" class="ytResults" aria-label="YouTube search results"></div>
+            </div>
+
+            <div class="ytRight">
+              <div class="ytPlayerWrap">
+                <iframe
+                  id="yt-player"
+                  title="YouTube player"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                  referrerpolicy="no-referrer"
+                ></iframe>
+                <div id="yt-player-placeholder" class="placeholder">Search and click a video to play it here.</div>
+              </div>
+
+              <div class="ytResultsHeader" style="margin-top: 12px">
+                <div class="ytResultsTitle">Related</div>
+                <div class="ytResultsHint">Based on the currently playing video.</div>
+              </div>
+              <div id="yt-related" class="ytResults" aria-label="YouTube related videos"></div>
+
+              <div style="margin-top: 10px; display: flex; justify-content: flex-end">
+                <button id="yt-open-btn" class="button small" type="button">Open on YouTube</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer class="footer">
